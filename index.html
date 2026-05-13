@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نیکول جی‌پی‌تی | مرجع کامل مهندسی مواد</title>
+    <style>
+        :root {
+            --dark: #0f172a;
+            --gold: #f59e0b;
+            --light: #f8fafc;
+            --accent: #3b82f6;
+        }
+
+        body { font-family: 'Tahoma', sans-serif; background: #f1f5f9; margin: 0; line-height: 1.7; }
+
+        header { background: var(--dark); color: white; padding: 30px; text-align: center; border-bottom: 4px solid var(--gold); }
+
+        nav { background: #1e293b; display: flex; justify-content: center; padding: 10px; gap: 8px; position: sticky; top: 0; z-index: 100; flex-wrap: wrap; }
+
+        nav button { background: rgba(255,255,255,0.1); border: 1px solid var(--gold); color: white; padding: 8px 18px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+
+        nav button.active { background: var(--gold); color: var(--dark); font-weight: bold; }
+
+        .container { max-width: 900px; margin: 25px auto; padding: 0 15px; }
+
+        .section-card { background: white; padding: 35px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); display: none; animation: slideUp 0.5s ease; }
+
+        .section-card.active { display: block; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h2 { color: var(--dark); border-right: 5px solid var(--gold); padding-right: 15px; margin-bottom: 20px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin: 20px 0; }
+
+        .grid-item { background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid #e2e8f0; }
+
+        /* کوییز */
+        .quiz-option { display: block; width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; text-align: right; font-size: 1rem; }
+        .quiz-option:hover { border-color: var(--gold); background: #fffbeb; }
+        #quiz-feedback { margin-top: 15px; padding: 15px; border-radius: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 style="margin:0;">NICOLE GPT</h1>
+    <p>پلتفرم جامع آموزش و آزمون مهندسی مواد</p>
+</header>
+
+<nav id="mainNav">
+    <button class="active" onclick="showPage('intro', this)">مقدمه</button>
+    <button onclick="showPage('metals', this)">فلزات</button>
+    <button onclick="showPage('ceramics', this)">سرامیک‌ها</button>
+    <button onclick="showPage('polymers', this)">پلیمرها</button>
+    <button onclick="showPage('nano', this)">نانو</button>
+    <button onclick="showPage('quiz', this)" style="border-color: #22c55e;">آزمون 📝</button>
+</nav>
+
+<div class="container">
+    <!-- مقدمه -->
+    <div id="intro" class="section-card active">
+        <h2>مهندسی مواد: ستون صنعت</h2>
+        <p>این علم با تغییر در ساختار اتمی، مواد جدیدی با خواص خیره‌کننده خلق می‌کند.</p>
+        <div class="grid">
+            <div class="grid-item"><strong>انتخاب مواد:</strong> دانش انتخاب بهترین ماده برای هر قطعه مهندسی.</div>
+            <div class="grid-item"><strong>آنالیز تخریب:</strong> بررسی دلایل شکست قطعات در حین کار.</div>
+        </div>
+    </div>
+
+    <!-- فلزات -->
+    <div id="metals" class="section-card">
+        <h2>فلزات و آلیاژها</h2>
+        <p>متالورژی شامل استخراج و فرآوری فلزات است. فولادها و آلیاژهای سبک آلومینیوم در این دسته قرار دارند.</p>
+        <ul>
+            <li><strong>فولادهای آلیاژی:</strong> ترکیب آهن و کربن با عناصر دیگر مثل کروم برای مقاومت به خوردگی.</li>
+            <li><strong>انجماد:</strong> نحوه شکل‌گیری دانه‌ها در هنگام سرد شدن مذاب.</li>
+        </ul>
+    </div>
+
+    <!-- سرامیک -->
+    <div id="ceramics" class="section-card">
+        <h2>مواد سرامیکی</h2>
+        <p>سرامیک‌ها به دلیل پیوندهای قوی یونی و کووالانسی، سختی بسیار بالا و مقاومت حرارتی عالی دارند.</p>
+        <div class="grid">
+            <div class="grid-item"><strong>دیرگدازها:</strong> موادی که در کوره های ذوب فلز استفاده می‌شوند.</div>
+            <div class="grid-item"><strong>بایوسرامیک‌ها:</strong> استفاده در ایمپلنت‌های دندانی و استخوانی.</div>
+        </div>
+    </div>
+
+    <!-- پلیمر -->
+    <div id="polymers" class="section-card">
+        <h2>پلیمرها و مواد مرکب</h2>
+        <p>پلیمرها موادی با چگالی کم و قابلیت فرم‌دهی بالا هستند. کامپوزیت‌ها نیز ترکیبی از دو یا چند ماده برای رسیدن به خواص برتر می‌باشند.</p>
+    </div>
+
+    <!-- نانو -->
+    <div id="nano" class="section-card">
+        <h2>فناوری نانو</h2>
+        <p>در مقیاس نانو، خواص الکتریکی و نوری مواد به شدت تغییر می‌کند (مثل نقاط کوانتومی).</p>
+    </div>
+
+    <!-- بخش آزمون -->
+    <div id="quiz" class="section-card">
+        <h2>آزمون سنجش دانش مواد</h2>
+        <div id="q-box">
+            <p id="q-text" style="font-weight:bold;"></p>
+            <div id="opt-container"></div>
+            <div id="quiz-feedback"></div>
+            <button onclick="nextQuestion()" id="next-btn" style="display:none; margin-top:20px; background:var(--dark); color:white; border:none; padding:10px 25px; border-radius:10px;">سوال بعدی</button>
+        </div>
+        <div id="final-res" style="display:none; text-align:center;">
+            <h3 id="score-text"></h3>
+            <button onclick="resetQuiz()" style="background:var(--gold); border:none; padding:10px 20px; border-radius:10px;">شروع مجدد آزمون</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // دیتابیس کامل سوالات با توضیح آموزشی
+    const quizData = [
+        { q: "کدام عامل باعث افزایش سختی فولاد در عملیات حرارتی می‌شود؟", opts: ["سرد کردن آهسته", "تشکیل مارتنزیت", "افزایش مس", "کاهش کربن"], ans: 1, info: "تشکیل فاز مارتنزیت در اثر سرد کردن سریع (Quenching) باعث حبس کربن و افزایش شدید سختی می‌شود." },
+        { q: "پیوند غالب در سرامیک‌ها چیست؟", opts: ["فلزی", "وانی‌دروالس", "یونی و کووالانسی", "هیدروژنی"], ans: 2, info: "پیوندهای یونی و کووالانسی قوی باعث دمای ذوب بالا و سختی زیاد سرامیک‌ها هستند." },
+        { q: "کدام ماده بیشترین مقاومت به خوردگی را در محیط‌های شیمیایی دارد؟", opts: ["فولاد کربنی", "چدن خاکستری", "پلیمرها (برخی انواع)", "فولاد زنگ‌نزن"], ans: 3, info: "فولادهای زنگ‌نزن به دلیل داشتن کروم، لایه محافظ اکسیدی تشکیل می‌دهند که مانع خوردگی می‌شود." }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+
+    function showPage(id, btn) {
+        document.querySelectorAll('.section-card').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if(id === 'quiz') resetQuiz();
+    }
+
+    function resetQuiz() {
+        currentIdx = 0; score = 0;
+        document.getElementById('final-res').style.display = 'none';
+        document.getElementById('q-box').style.display = 'block';
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const data = quizData[currentIdx];
+        document.getElementById('q-text').innerText = data.q;
+        const container = document.getElementById('opt-container');
+        container.innerHTML = '';
+        document.getElementById('quiz-feedback').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+
+        data.opts.forEach((opt, i) => {
+            const b = document.createElement('button');
+            b.className = 'quiz-option';
+            b.innerText = opt;
+            b.onclick = () => check(i);
+            container.appendChild(b);
+        });
+    }
+
+    function check(i) {
+        const data = quizData[currentIdx];
+        const feedback = document.getElementById('quiz-feedback');
+        feedback.style.display = 'block';
+        
+        if(i === data.ans) {
+            score++;
+            feedback.innerHTML = "✅ <strong>درست!</strong> " + data.info;
+            feedback.style.background = "#dcfce7";
+        } else {
+            feedback.innerHTML = "❌ <strong>غلط!</strong> " + data.info;
+            feedback.style.background = "#fee2e2";
+        }
+        
+        document.querySelectorAll('.quiz-option').forEach(btn => btn.disabled = true);
+        document.getElementById('next-btn').style.display = 'inline-block';
+    }
+
+    function nextQuestion() {
+        currentIdx++;
+        if(currentIdx < quizData.length) loadQuestion();
+        else {
+            document.getElementById('q-box').style.display = 'none';
+            document.getElementById('final-res').style.display = 'block';
+            document.getElementById('score-text').innerText = `امتیاز نهایی: ${score} از ${quizData.length}`;
+        }
+    }
+</script>
+</body>
+</html>
